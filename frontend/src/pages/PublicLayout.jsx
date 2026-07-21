@@ -24,13 +24,22 @@ export default function PublicLayout() {
   }, [])
 
   return (
-    <div className="public-shell">
-      <Navbar siteText={siteText} />
-      <main className="public-main">
-        <Outlet context={{ siteText }} />
-      </main>
-      <Footer siteText={siteText} />
-      <BottomBanner />
+    <div className="public-shell relative overflow-hidden min-h-screen bg-paper">
+      {/* Animated Background Blobs */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-brass/10 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-blob"></div>
+        <div className="absolute top-[20%] right-[-10%] w-[40%] h-[40%] bg-moss/5 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-blob" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute bottom-[-20%] left-[20%] w-[60%] h-[60%] bg-brass/10 rounded-full mix-blend-multiply filter blur-[100px] opacity-70 animate-blob" style={{ animationDelay: '4s' }}></div>
+      </div>
+      
+      <div className="relative z-10 flex flex-col min-h-screen">
+        <Navbar siteText={siteText} />
+        <main className="public-main flex-1">
+          <Outlet context={{ siteText }} />
+        </main>
+        <Footer siteText={siteText} />
+        <BottomBanner />
+      </div>
     </div>
   )
 }
@@ -39,9 +48,15 @@ function Navbar() {
   return (
     <div className="container">
       <nav className="nav">
-        <Link to="/" className="nav-logo-link" aria-label="RentForge Ventures">
-          <img src="/assets/logo/key-icon.png" alt="RentForge Ventures" className="brand-key-icon" />
-          <span className="brand-title">RentForge <span>Ventures</span></span>
+        <Link to="/" className="flex items-center gap-3 hover:opacity-90 transition-opacity" aria-label="RentForge Ventures">
+          <div className="w-12 h-12 bg-moss rounded-2xl flex items-center justify-center shadow-md border border-moss-light">
+            <img src="/assets/logo/key-icon.png" alt="RentForge" className="w-7 h-7 object-contain brightness-0 invert" onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block'; }} />
+            <span className="text-white font-display font-bold text-xl hidden">RF</span>
+          </div>
+          <div className="flex flex-col justify-center">
+            <span className="text-moss text-[22px] md:text-[28px] font-bold font-display tracking-tight leading-[1.1]">RentForge</span>
+            <span className="text-[#e68a00] text-[10px] md:text-[12px] font-bold tracking-[0.3em] uppercase leading-none mt-0.5">Ventures</span>
+          </div>
         </Link>
         <div className="nav-links">
           <NavLink to="/" end>Home</NavLink>

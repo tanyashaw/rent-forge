@@ -28,54 +28,62 @@ export default function InvestorDealsPage() {
   const filtered = filter === 'All' ? deals : deals.filter(d => d.category === filter)
 
   return (
-    <div className="deals">
-      <div className="container">
-        <div className="deals-header">
-          <div>
-            <div className="section-label">For Investors</div>
-            <h2 className="section-title" style={{ marginBottom: 0 }}>Investor Deal Pipeline</h2>
-            <p style={{ color: '#6b7770', fontSize: 14, margin: '6px 0 0' }}>Pre-vetted Commercial Joint Ventures and Deal Packages for property investors.</p>
-          </div>
-          <div className="filter-row">
-            {['All', ...INVESTOR_CATEGORIES].map(c => (
-              <button
-                key={c}
-                className={`filter-btn ${filter === c ? 'active' : ''}`}
-                onClick={() => setFilter(c)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
+    <div className="w-full min-h-screen bg-paper flex flex-col">
+      {/* Balanced Blurred Hero Header */}
+      <div className="relative w-full h-[45vh] min-h-[350px] flex flex-col justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80" 
+            alt="Investment Deals background" 
+            className="w-full h-full object-cover filter blur-[2px] scale-105 opacity-80"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-moss/95 via-moss/80 to-moss/50 mix-blend-multiply"></div>
+          <div className="absolute inset-0 bg-black/20"></div>
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full text-center">
+          <div className="text-brass font-bold uppercase tracking-[0.2em] text-sm mb-4 inline-block px-4 py-1.5 border border-brass/30 rounded-full backdrop-blur-md bg-white/10 shadow-[0_0_15px_rgba(191,152,80,0.2)]">For Investors</div>
+          <h1 className="text-4xl md:text-6xl font-display text-white font-bold drop-shadow-xl mb-6">Investor Deal Pipeline</h1>
+          <p className="text-paper/90 text-lg md:text-xl max-w-2xl mx-auto font-light drop-shadow-md">Pre-vetted Commercial Joint Ventures and Deal Packages for property investors.</p>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 py-16 w-full flex-1">
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {['All', ...INVESTOR_CATEGORIES].map(c => (
+            <button
+              key={c}
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-sm ${filter === c ? 'bg-moss text-white shadow-md scale-105' : 'bg-white text-moss border border-line hover:bg-moss/5'}`}
+              onClick={() => setFilter(c)}
+            >
+              {c}
+            </button>
+          ))}
         </div>
 
         {loading ? (
-          <div className="empty-state">Loading investor opportunities…</div>
+          <div className="flex justify-center items-center h-64 text-moss font-medium">Loading investor opportunities…</div>
         ) : deals.length === 0 ? (
-          <div className="empty-state">No investor deals listed in this category right now — check back soon or enquire for bespoke sourcing.</div>
+          <div className="flex flex-col items-center justify-center h-64 text-center bg-white rounded-2xl border border-line shadow-sm p-8">
+            <p className="text-gray-500 text-lg mb-4">No investor deals listed in this category right now.</p>
+            <p className="text-sm text-gray-400">Check back soon or enquire for bespoke sourcing.</p>
+          </div>
         ) : (
-          <div className="deal-grid">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {deals.map(deal => (
-              <div className="deal-card" key={deal.id}>
-                <div
-                  className="deal-image"
-                  onClick={() => setSelectedDeal(deal)}
-                  style={{
-                    cursor: 'pointer',
-                    backgroundImage: deal.image_url ? `url(${deal.image_url})` : 'none',
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                  }}
-                >
-                  <span className="deal-tag">{deal.category}</span>
+              <div className="group bg-white rounded-2xl border border-line shadow-sm hover:shadow-xl hover:border-brass/30 flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-2 cursor-pointer" key={deal.id}>
+                <div className="h-56 w-full overflow-hidden relative" onClick={() => setSelectedDeal(deal)}>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10"></div>
+                  <img src={deal.image_url || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80'} alt={deal.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <div className="absolute top-4 left-4 z-20 bg-brass text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full shadow-lg">{deal.category}</div>
                 </div>
-                <div className="deal-body">
-                  <h4 onClick={() => setSelectedDeal(deal)} style={{ cursor: 'pointer' }}>{deal.title}</h4>
-                  {deal.location && <p className="deal-loc">{deal.location}</p>}
-                  {deal.terms && <p className="deal-terms">{deal.terms}</p>}
-                  <div className="deal-card-actions">
-                    <button className="deal-btn-secondary" onClick={() => setSelectedDeal(deal)}>View Details</button>
-                    <button className="deal-btn-primary" onClick={() => handleEnquireDeal(deal)}>Enquire →</button>
+                <div className="p-6 flex flex-col flex-1">
+                  <h4 className="text-xl font-display text-moss font-bold mb-2 group-hover:text-brass transition-colors" onClick={() => setSelectedDeal(deal)}>{deal.title}</h4>
+                  {deal.location && <p className="text-gray-500 text-sm mb-4 truncate">{deal.location}</p>}
+                  {deal.terms && <p className="text-sm text-gray-600 line-clamp-2 border-t border-dashed border-line pt-4 mt-auto mb-6">{deal.terms}</p>}
+                  
+                  <div className="flex items-center gap-3">
+                    <button className="flex-1 bg-white text-moss border border-line py-2.5 rounded-xl text-sm font-semibold hover:bg-paper transition-colors" onClick={() => setSelectedDeal(deal)}>View Details</button>
+                    <button className="flex-1 bg-moss text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-moss-light shadow-md hover:shadow-lg transition-all" onClick={() => handleEnquireDeal(deal)}>Enquire →</button>
                   </div>
                 </div>
               </div>
@@ -83,7 +91,7 @@ export default function InvestorDealsPage() {
           </div>
         )}
 
-        <hr style={{ margin: '60px 0 40px', borderColor: 'var(--line)' }} />
+        <hr className="my-16 border-line" />
 
         <div id="investor-contact-form">
           <InvestorEnquiryForm prefilledEnquiry={prefilledEnquiry} setPrefilledEnquiry={setPrefilledEnquiry} />
